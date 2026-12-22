@@ -415,42 +415,47 @@
 
   .ktv-main {
     text-align: center;
-    padding: 2px 2px 1px;
-    min-height: 40px;
+    padding: 4px 2px 2px;
+    min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .ktv-sweep {
-    position: relative;
-    display: inline-block;
-    font-size: clamp(21px, 3.4vw, 30px);
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    font-size: clamp(22px, 3.4vw, 31px);
     font-weight: 900;
     line-height: 1.3;
     letter-spacing: 0.04em;
-    white-space: pre-wrap;
+    max-width: 100%;
+  }
+
+  .ktv-text-base,
+  .ktv-text-fill {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: center;
+    white-space: normal;
     word-break: break-word;
   }
 
   .ktv-text-base {
-    color: rgba(255, 255, 255, 0.9);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    color: rgba(255, 255, 255, 0.88);
   }
 
   .ktv-text-fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    font: inherit;
-    letter-spacing: inherit;
     color: var(--k-fill, #ffd859);
     clip-path: inset(0 calc(100% - var(--k-pct, 0%)) 0 0);
-    text-shadow: 0 0 12px rgba(255, 224, 102, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
     pointer-events: none;
     user-select: none;
+    will-change: clip-path;
   }
 
   .ktv-sweep.is-wait .ktv-text-base {
@@ -931,8 +936,9 @@
   }
 
   .l-text-wrap {
-    position: relative;
-    display: inline-block;
+    display: inline-grid;
+    align-items: center;
+    justify-items: start;
     width: fit-content;
     max-width: 100%;
     font-size: 15.5px;
@@ -940,25 +946,27 @@
     line-height: 1.45;
   }
 
+  .l-text-base,
+  .l-text-fill {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+
   .l-text-base {
     color: var(--text-main);
-    display: inline-block;
   }
 
   .l-text-fill {
     display: none;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
     color: var(--row-k-fill, #15a34a);
     clip-path: inset(0 calc(100% - var(--k-pct, 0%)) 0 0);
     pointer-events: none;
     user-select: none;
+    will-change: clip-path;
   }
 
   .lyric-row.is-chorus .l-text-base {
@@ -973,11 +981,11 @@
   }
 
   .lyric-row.is-current .l-text-base {
-    color: #7c9184;
+    color: #82968a;
   }
 
   .lyric-row.is-current .l-text-fill {
-    display: inline-block;
+    display: block;
   }
 
   .lyric-row.is-sung .l-text-base {
@@ -1456,10 +1464,7 @@
           </div>
         </div>
         <div class="ktv-main">
-          <span class="ktv-sweep is-wait" id="ktvCurrSweep">
-            <span class="ktv-text-base" id="ktvCurrBase">点击「开始提词」，跟着变色唱就行</span>
-            <span class="ktv-text-fill" id="ktvCurrFill" aria-hidden="true">点击「开始提词」，跟着变色唱就行</span>
-          </span>
+          <span class="ktv-sweep is-wait" id="ktvCurrSweep"><span class="ktv-text-base" id="ktvCurrBase">点击「开始提词」，跟着变色唱就行</span><span class="ktv-text-fill" id="ktvCurrFill" aria-hidden="true">点击「开始提词」，跟着变色唱就行</span></span>
         </div>
         <div class="ktv-next" id="ktvNext">下一句：<strong>全员合唱</strong> · 喜羊羊 美羊羊 懒羊羊 沸羊羊</div>
       </div>
@@ -1810,10 +1815,7 @@
           <span class="l-idx">${line.no}</span>
           <span class="l-time">${line.ts}</span>
           <span class="singer-badge ${line.role}">${badgeLabel}</span>
-          <span class="l-text-wrap">
-            <span class="l-text-base">${line.text}</span>
-            <span class="l-text-fill" aria-hidden="true">${line.text}</span>
-          </span>
+          <span class="l-text-wrap"><span class="l-text-base">${line.text}</span><span class="l-text-fill" aria-hidden="true">${line.text}</span></span>
         `;
 
         row.addEventListener("click", () => {
