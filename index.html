@@ -329,38 +329,161 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .now-playing-bar {
+  .ktv-stage {
     display: none;
-    align-items: center;
+    flex-direction: column;
     gap: 8px;
-    padding: 7px 12px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #e8f8ee 0%, #e9f6ff 100%);
-    border: 1px solid rgba(78, 184, 110, 0.28);
-    font-size: 13px;
-    color: #164428;
-    font-weight: 600;
+    padding: 14px 18px 13px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #102a1d 0%, #143628 52%, #0f2c3f 100%);
+    border: 1.5px solid rgba(114, 224, 152, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(16, 42, 29, 0.22);
+    color: #eef9f2;
+    position: relative;
+    overflow: hidden;
   }
 
-  .now-playing-bar.show {
+  .ktv-stage.show {
     display: flex;
+  }
+
+  .ktv-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ktv-meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
 
   .np-tag {
     flex-shrink: 0;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 3px 10px;
     border-radius: var(--radius-pill);
-    background: #35a85d;
-    color: #ffffff;
+    background: var(--k-accent, #38d97c);
+    color: #0e2418;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
   }
 
-  .np-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .ktv-countdown-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffe28a;
+    background: rgba(255, 226, 138, 0.14);
+    border: 1px solid rgba(255, 226, 138, 0.35);
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
     white-space: nowrap;
-    flex: 1;
+  }
+
+  .ktv-beats {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .beat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: transform 0.08s ease, background 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  .beat-dot.is-on {
+    background: #ffd859;
+    transform: scale(1.38);
+    box-shadow: 0 0 10px rgba(255, 216, 89, 0.9);
+  }
+
+  .beat-dot.is-strong.is-on {
+    background: #6bf09f;
+    box-shadow: 0 0 12px rgba(107, 240, 159, 0.95);
+  }
+
+  .ktv-main {
+    text-align: center;
+    padding: 4px 2px 2px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ktv-curr-text {
+    display: inline-block;
+    font-size: clamp(21px, 3.6vw, 31px);
+    font-weight: 900;
+    line-height: 1.32;
+    letter-spacing: 0.04em;
+    background-image: linear-gradient(
+      90deg,
+      var(--k-fill, #6bf09f) 0%,
+      var(--k-fill-2, #ffd859) var(--k-pct, 0%),
+      rgba(255, 255, 255, 0.42) var(--k-pct, 0%),
+      rgba(255, 255, 255, 0.42) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+    word-break: break-word;
+  }
+
+  .ktv-curr-text.is-wait {
+    background-image: none;
+    color: #fff3bd;
+    -webkit-text-fill-color: #fff3bd;
+    font-size: clamp(18px, 3vw, 24px);
+  }
+
+  .ktv-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(235, 247, 240, 0.72);
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    padding-top: 7px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .ktv-next strong {
+    color: #a8f0c3;
+    font-weight: 700;
+  }
+
+  .btn-mini {
+    background: #f3f9f5;
+    color: #285d3c;
+    border: 1.5px solid #cfe6d7;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .btn-mini:hover {
+    background: #e3f5e9;
+    border-color: var(--grass-main);
+  }
+
+  .btn-mini.active {
+    background: #17492e;
+    color: #ffffff;
+    border-color: #17492e;
   }
 
   .btn:active {
@@ -746,17 +869,39 @@
     box-shadow: inset 5px 0 0 var(--row-color, var(--grass-main));
   }
 
-  /* 模拟提词播放当前行 */
+  /* 模拟提词播放当前行 + 逐字卡拉OK扫色 */
   .lyric-row.is-current {
-    background: linear-gradient(90deg, rgba(82, 197, 116, 0.18) 0%, rgba(125, 211, 252, 0.16) 100%);
-    box-shadow: inset 5px 0 0 #2fa859;
+    background: linear-gradient(90deg, rgba(16, 42, 29, 0.08) 0%, rgba(82, 197, 116, 0.14) 55%, rgba(125, 211, 252, 0.14) 100%);
+    box-shadow: inset 6px 0 0 var(--row-k-accent, #2fa859);
     opacity: 1 !important;
   }
 
   .lyric-row.is-current .l-text {
-    font-weight: 800;
-    color: #103a20;
+    font-weight: 900;
+    font-size: 17px;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    background-image: linear-gradient(
+      90deg,
+      var(--row-k-fill, #17a34a) 0%,
+      var(--row-k-fill-2, #0d8bd9) var(--k-pct, 0%),
+      #9cb0a5 var(--k-pct, 0%),
+      #9cb0a5 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
     transform: translateX(3px);
+  }
+
+  .lyric-row.is-sung .l-text {
+    color: #6f8679;
+  }
+
+  .lyric-row.is-sung {
+    opacity: 0.82;
   }
 
   .l-idx {
@@ -972,6 +1117,13 @@
       box-shadow: none !important;
       break-inside: avoid;
     }
+    .lyric-row.is-current .l-text,
+    .ktv-curr-text {
+      background-image: none !important;
+      color: #111111 !important;
+      -webkit-text-fill-color: #111111 !important;
+      filter: none !important;
+    }
     .tips-card {
       break-inside: avoid;
     }
@@ -995,9 +1147,9 @@
     </svg>
 
     <div class="hero-inner">
-      <div class="hero-badge">🐑 部门合唱排练页 · 青青草原版</div>
+      <div class="hero-badge">🎤 部门合唱卡拉OK排练页 · 逐字变色版</div>
       <h1 class="hero-title">别看我只是一只羊</h1>
-      <p class="hero-sub">古倩敏原唱版（《喜羊羊与灰太狼》动画片尾曲）· 网易云 ID：2652410536</p>
+      <p class="hero-sub">古倩敏原唱版（《喜羊羊与灰太狼》动画片尾曲）· 网易云 ID：2652410536 · 附逐字扫色 & 节拍倒数</p>
       <div class="hero-stats">
         <span class="stat-pill">时长 <strong>2:44</strong></span>
         <span class="stat-pill">总歌词 <strong>39 行</strong></span>
@@ -1195,15 +1347,45 @@
       <div class="control-row-top">
         <button class="btn btn-play" id="btnPlay" type="button">▶ 开始提词</button>
         <button class="btn btn-ghost" id="btnReset" type="button">↺ 重置</button>
+        <button class="btn btn-mini" id="btnAudio" type="button" title="选择本地 MP3/M4A/WAV 音频，点开始自动同步播放">🎵 挂载音频</button>
+        <input id="audioFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.ncm" hidden />
+        <button class="btn btn-mini" id="btnSpeed" type="button" title="切换慢练速度">1.0× 原速</button>
+        <button class="btn btn-mini" id="btnBeat" type="button" title="开启轻柔节拍提示音（默认关闭）">🔇 节拍音</button>
         <div class="time-readout" id="timeReadout">00:00 / 02:44</div>
         <div class="progress-wrap">
-          <input id="progressRange" class="progress-range" type="range" min="0" max="164" step="0.1" value="0" aria-label="播放进度" />
+          <input id="progressRange" class="progress-range" type="range" min="0" max="164" step="0.05" value="0" aria-label="播放进度" />
         </div>
       </div>
 
-      <div class="now-playing-bar" id="nowPlayingBar" aria-live="polite">
-        <span class="np-tag" id="npTag">前奏</span>
-        <span class="np-text" id="npText">准备开唱…</span>
+      <audio id="bgmAudio" preload="metadata" hidden></audio>
+      <div id="audioSyncBar" style="display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;border-radius:11px;background:#eefaf2;border:1px solid rgba(78,184,110,0.3);font-size:12px;color:#1d5432;">
+        <span id="audioFileLabel">🎵 已挂载音频，点「开始提词」自动同步播放</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <span style="color:#536b5d;">歌词微调：</span>
+          <button class="btn btn-mini" id="btnOffsetMinus" type="button" style="padding:2px 8px;font-size:11.5px;">-0.2s</button>
+          <strong id="offsetReadout" style="min-width:42px;text-align:center;font-variant-numeric:tabular-nums;">0.0s</strong>
+          <button class="btn btn-mini" id="btnOffsetPlus" type="button" style="padding:2px 8px;font-size:11.5px;">+0.2s</button>
+          <button class="btn btn-mini" id="btnAudioRemove" type="button" style="padding:2px 8px;font-size:11.5px;color:#c2412d;border-color:#f5c2b8;background:#fff4f2;">移除</button>
+        </span>
+      </div>
+
+      <div class="ktv-stage" id="ktvStage" aria-live="polite">
+        <div class="ktv-top">
+          <div class="ktv-meta-left">
+            <span class="np-tag" id="npTag">前奏</span>
+            <span class="ktv-countdown-badge" id="ktvCountdown">准备开唱</span>
+          </div>
+          <div class="ktv-beats" id="ktvBeats" aria-hidden="true" title="4拍视觉节拍灯">
+            <span class="beat-dot is-strong" data-beat="0"></span>
+            <span class="beat-dot" data-beat="1"></span>
+            <span class="beat-dot" data-beat="2"></span>
+            <span class="beat-dot" data-beat="3"></span>
+          </div>
+        </div>
+        <div class="ktv-main">
+          <span class="ktv-curr-text" id="ktvCurrText">点击「开始提词」，跟着变色唱就行</span>
+        </div>
+        <div class="ktv-next" id="ktvNext">下一句：<strong>全员合唱</strong> · 喜羊羊 美羊羊 懒羊羊 沸羊羊</div>
       </div>
 
       <div class="control-row-bottom">
@@ -1217,6 +1399,16 @@
           <button id="btnClear" class="btn-clear" type="button">✕ 清除高亮</button>
         </div>
       </div>
+
+      <details style="margin-top:4px;border:1px solid rgba(78,184,110,0.22);border-radius:12px;background:#f7fcf9;padding:6px 10px;">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#225c39;user-select:none;">🎧 网易云官方试听条（点击展开 · 若遇版权提示请在网易云 App 播放）</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;align-items:center;">
+          <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="86" style="max-width:460px;border-radius:10px;" src="https://music.163.com/outchain/player?type=2&id=2652410536&auto=0&height=66" title="网易云音乐官方外链播放器 - 别看我只是一只羊"></iframe>
+          <div style="font-size:11.5px;color:#5c7466;text-align:center;line-height:1.45;">
+            提示：网易云外链播放器受浏览器跨域限制，无法由「开始提词」按钮自动遥控进度；如需<strong>一键真同步</strong>，请点上方「🎵 挂载音频」拖入 <code>.mp3 / .m4a / .wav</code> 文件（或 <a href="https://music.163.com/song?id=2652410536" target="_blank" rel="noopener noreferrer" style="color:#2b7de9;font-weight:600;text-decoration:none;">在网易云打开原曲 ↗</a>）。
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- ================= 9 人分工速查卡片 ================= -->
@@ -1239,9 +1431,9 @@
 
     <!-- ================= 排练小贴士 ================= -->
     <section class="tips-card" aria-label="排练贴士">
-      <div class="tip-item"><span>⏱️</span><span><strong>接唱节奏：</strong>每人单句约 3～4 秒，轮到自己前提前 1 小节吸气准备。</span></div>
-      <div class="tip-item"><span>📣</span><span><strong>点名领唱：</strong>标有“领唱”的点名句由本人起头，其余成员轻声跟喊呼应。</span></div>
-      <div class="tip-item"><span>🎉</span><span><strong>合唱氛围：</strong>两段副歌（00:50、01:49）全员放开唱，收尾一起喊出最后一句。</span></div>
+      <div class="tip-item"><span>🌈</span><span><strong>卡拉OK变色：</strong>播放时当前句文字会从左到右实时变色，跟着亮色前沿张口就能稳稳卡拍。</span></div>
+      <div class="tip-item"><span>⏱️</span><span><strong>慢练 & 节拍灯：</strong>乐感不稳的同事可切到 <strong>0.8× 慢练</strong>，并打开右上角 <strong>节拍音</strong> 或盯住右上角 4 颗节拍灯。</span></div>
+      <div class="tip-item"><span>🎉</span><span><strong>合唱与领唱：</strong>KTV 大字台会提前预告下一句是谁唱；标有“领唱”的点名句由本人起头带节奏。</span></div>
     </section>
 
     <footer class="footer">
@@ -1370,27 +1562,84 @@
 
   const ALL_LINES = GROUPS.flatMap(g => g.lines);
 
+  // 为每句计算合理的演唱结束时间（endSec），防止间奏/长停顿把变色拖慢
+  const BPM = 122; // 《别看我只是一只羊》轻快进行感速度约 122 BPM
+  const BEAT_SEC = 60 / BPM;
+  ALL_LINES.forEach((line, idx) => {
+    const next = ALL_LINES[idx + 1];
+    const gap = next ? (next.sec - line.sec) : 5.0;
+    const pureLen = line.text.replace(/\s+/g, "").length;
+    // 按中文句长估算自然演唱上限（点名句与长副歌均留足舒适呼吸）
+    const estMax = Math.max(2.1, Math.min(5.2, pureLen * 0.34 + 0.55));
+    line.endSec = line.sec + Math.min(gap - 0.08, estMax);
+  });
+
   let selectedMember = null;
   let currentFilter = "all";
   let isPlaying = false;
   let currentTime = 0;
-  let lastTickMs = null;
-  let playTimer = null;
+  let lastFrameMs = null;
+  let rafId = null;
   let activeLineNo = null;
   let toastTimer = null;
+  let playbackRate = 1.0;
+  let metronomeOn = false;
+  let audioCtx = null;
+  let lastBeatIndex = -1;
+  let audioReady = false;
+  let audioObjectUrl = null;
+  let lyricOffset = 0; // 秒，正数=歌词延后，负数=歌词提前
+  let effectiveDuration = TOTAL_DURATION;
 
   const memberGrid = document.getElementById("memberGrid");
   const lyricsGroups = document.getElementById("lyricsGroups");
   const btnPlay = document.getElementById("btnPlay");
   const btnReset = document.getElementById("btnReset");
+  const btnAudio = document.getElementById("btnAudio");
+  const audioFileInput = document.getElementById("audioFileInput");
+  const bgmAudio = document.getElementById("bgmAudio");
+  const audioSyncBar = document.getElementById("audioSyncBar");
+  const audioFileLabel = document.getElementById("audioFileLabel");
+  const btnOffsetMinus = document.getElementById("btnOffsetMinus");
+  const btnOffsetPlus = document.getElementById("btnOffsetPlus");
+  const offsetReadout = document.getElementById("offsetReadout");
+  const btnAudioRemove = document.getElementById("btnAudioRemove");
+  const btnSpeed = document.getElementById("btnSpeed");
+  const btnBeat = document.getElementById("btnBeat");
   const btnClear = document.getElementById("btnClear");
   const hintText = document.getElementById("hintText");
   const timeReadout = document.getElementById("timeReadout");
   const progressRange = document.getElementById("progressRange");
-  const nowPlayingBar = document.getElementById("nowPlayingBar");
+  const ktvStage = document.getElementById("ktvStage");
   const npTag = document.getElementById("npTag");
-  const npText = document.getElementById("npText");
+  const ktvCountdown = document.getElementById("ktvCountdown");
+  const ktvCurrText = document.getElementById("ktvCurrText");
+  const ktvNext = document.getElementById("ktvNext");
+  const beatDots = Array.from(document.querySelectorAll("#ktvBeats .beat-dot"));
   const toastEl = document.getElementById("toast");
+
+  function playBeatClick(isStrong) {
+    if (!metronomeOn) return;
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = isStrong ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(isStrong ? 920 : 620, now);
+      gain.gain.setValueAtTime(isStrong ? 0.11 : 0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    } catch (_) {}
+  }
 
   function fmtTime(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -1473,6 +1722,13 @@
           row.style.setProperty("--row-color", m.color);
           row.style.setProperty("--row-bg", m.bg);
           row.style.setProperty("--row-border", m.border);
+          row.style.setProperty("--row-k-accent", m.color);
+          row.style.setProperty("--row-k-fill", m.color);
+          row.style.setProperty("--row-k-fill-2", "#f59e0b");
+        } else {
+          row.style.setProperty("--row-k-accent", "#2fa859");
+          row.style.setProperty("--row-k-fill", "#15a34a");
+          row.style.setProperty("--row-k-fill-2", "#0284c7");
         }
 
         const badgeLabel = line.role === "chorus"
@@ -1564,22 +1820,71 @@
     return found;
   }
 
-  function updateNowPlayingBar() {
+  function updateBeatVisual(t) {
+    const beatIdx = Math.floor(t / BEAT_SEC);
+    const beatInBar = ((beatIdx % 4) + 4) % 4;
+    beatDots.forEach((dot, i) => {
+      dot.classList.toggle("is-on", isPlaying && i === beatInBar);
+    });
+    if (isPlaying && beatIdx !== lastBeatIndex) {
+      lastBeatIndex = beatIdx;
+      playBeatClick(beatInBar === 0);
+    }
+  }
+
+  function updateKtvStage(line, linePct) {
     if (!isPlaying && currentTime === 0) {
-      nowPlayingBar.classList.remove("show");
+      ktvStage.classList.remove("show");
       return;
     }
-    nowPlayingBar.classList.add("show");
-    if (currentTime < ALL_LINES[0].sec - 0.1) {
-      const remain = Math.max(1, Math.ceil(ALL_LINES[0].sec - currentTime));
+    ktvStage.classList.add("show");
+
+    const firstStart = ALL_LINES[0].sec;
+    if (currentTime < firstStart - 0.05) {
+      const remain = Math.max(0.1, firstStart - currentTime);
+      const secLeft = Math.ceil(remain);
       npTag.textContent = "前奏";
-      npText.textContent = `♪ ${remain} 秒后开唱：全员合唱「喜羊羊 美羊羊…」`;
+      ktvStage.style.setProperty("--k-accent", "#ffd859");
+      ktvCountdown.textContent = secLeft <= 3 ? `预备！${secLeft} 秒后进唱` : `距开唱 ${secLeft} 秒`;
+      ktvCurrText.classList.add("is-wait");
+      ktvCurrText.textContent = secLeft <= 3 ? `● ${secLeft} ● 准备张口！` : `前奏进行中 · ${secLeft}s 后全员开唱`;
+      ktvCurrText.style.setProperty("--k-pct", "0%");
+      ktvNext.innerHTML = `第一句：<strong>全员合唱</strong> · ${ALL_LINES[0].text}`;
       return;
     }
-    const line = ALL_LINES.find(l => l.no === activeLineNo);
-    if (line) {
-      npTag.textContent = line.role === "chorus" ? "全员合唱" : (line.singer + (line.lead ? "·领唱" : ""));
-      npText.textContent = line.text;
+
+    if (!line) return;
+    const idx = ALL_LINES.findIndex(l => l.no === line.no);
+    const nextLine = idx >= 0 ? ALL_LINES[idx + 1] : null;
+    const isSolo = line.role === "solo";
+    const accent = isSolo ? MEMBER_MAP[line.singer].color : "#4be38a";
+    const fill1 = isSolo ? MEMBER_MAP[line.singer].color : "#5bf097";
+    const fill2 = isSolo ? "#ffe066" : "#59d2ff";
+
+    ktvStage.style.setProperty("--k-accent", accent);
+    ktvStage.style.setProperty("--k-fill", fill1);
+    ktvStage.style.setProperty("--k-fill-2", fill2);
+    npTag.textContent = isSolo ? (line.singer + (line.lead ? "·领唱" : "")) : "全员合唱";
+    npTag.style.color = isSolo ? "#ffffff" : "#0e2418";
+
+    ktvCurrText.classList.remove("is-wait");
+    ktvCurrText.textContent = line.text;
+    ktvCurrText.style.setProperty("--k-pct", `${linePct.toFixed(1)}%`);
+
+    if (nextLine) {
+      const gapToNext = nextLine.sec - currentTime;
+      const nextWho = nextLine.role === "solo" ? (nextLine.singer + (nextLine.lead ? "·领唱" : "")) : "全员合唱";
+      if (gapToNext > 0 && gapToNext <= 2.2) {
+        ktvCountdown.textContent = `下一句 ${nextWho} · ${gapToNext.toFixed(1)}s`;
+      } else if (currentTime > line.endSec) {
+        ktvCountdown.textContent = `换气准备 → ${nextWho}`;
+      } else {
+        ktvCountdown.textContent = `正在唱 · ${playbackRate === 1 ? "原速" : playbackRate + "×慢练"}`;
+      }
+      ktvNext.innerHTML = `下一句：<strong>${nextWho}</strong> · ${nextLine.text}`;
+    } else {
+      ktvCountdown.textContent = "最后一句！";
+      ktvNext.innerHTML = `<strong>收尾大合唱</strong> · 一起开心唱完 ✨`;
     }
   }
 
@@ -1592,89 +1897,247 @@
     const nextNo = findActiveLineNo(currentTime);
     if (nextNo !== activeLineNo) {
       activeLineNo = nextNo;
-      document.querySelectorAll(".lyric-row.is-current").forEach(el => el.classList.remove("is-current"));
+      document.querySelectorAll(".lyric-row").forEach(el => {
+        const no = Number(el.dataset.no);
+        el.classList.toggle("is-current", no === activeLineNo);
+        el.classList.toggle("is-sung", activeLineNo !== null && no < activeLineNo);
+        if (no !== activeLineNo) {
+          const txt = el.querySelector(".l-text");
+          if (txt) txt.style.removeProperty("--k-pct");
+        }
+      });
       if (activeLineNo !== null) {
         const curEl = document.querySelector(`.lyric-row[data-no="${activeLineNo}"]`);
-        if (curEl) {
-          curEl.classList.add("is-current");
-          if (autoScroll && !curEl.classList.contains("is-hidden")) {
-            curEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+        if (curEl && autoScroll && !curEl.classList.contains("is-hidden")) {
+          curEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }
     }
-    updateNowPlayingBar();
+
+    const line = ALL_LINES.find(l => l.no === activeLineNo) || null;
+    let linePct = 0;
+    if (line) {
+      const dur = Math.max(0.5, line.endSec - line.sec);
+      linePct = Math.min(100, Math.max(0, ((currentTime - line.sec) / dur) * 100));
+      const curTextEl = document.querySelector(`.lyric-row[data-no="${activeLineNo}"] .l-text`);
+      if (curTextEl) curTextEl.style.setProperty("--k-pct", `${linePct.toFixed(1)}%`);
+    }
+
+    updateBeatVisual(currentTime);
+    updateKtvStage(line, linePct);
   }
 
-  function stepPlayback() {
-    if (!isPlaying) return;
-    const now = Date.now();
-    const dt = lastTickMs === null ? 0.1 : Math.min(1.0, Math.max(0, (now - lastTickMs) / 1000));
-    lastTickMs = now;
-    currentTime += dt;
+  function attachAudioSource(src, label, isObjectUrl) {
+    if (audioObjectUrl && audioObjectUrl !== src) {
+      URL.revokeObjectURL(audioObjectUrl);
+      audioObjectUrl = null;
+    }
+    if (isObjectUrl) audioObjectUrl = src;
+    bgmAudio.src = src;
+    bgmAudio.playbackRate = playbackRate;
+    audioReady = true;
+    audioSyncBar.style.display = "flex";
+    audioFileLabel.textContent = `🎵 已挂载：${label}（点开始自动同步播放）`;
+    btnAudio.textContent = "🎵 已挂音频";
+    btnAudio.classList.add("active");
+  }
 
-    if (currentTime >= TOTAL_DURATION) {
-      currentTime = TOTAL_DURATION;
+  function detachAudio() {
+    bgmAudio.pause();
+    bgmAudio.removeAttribute("src");
+    bgmAudio.load();
+    if (audioObjectUrl) {
+      URL.revokeObjectURL(audioObjectUrl);
+      audioObjectUrl = null;
+    }
+    audioReady = false;
+    effectiveDuration = TOTAL_DURATION;
+    progressRange.max = String(TOTAL_DURATION);
+    audioSyncBar.style.display = "none";
+    btnAudio.textContent = "🎵 挂载音频";
+    btnAudio.classList.remove("active");
+    showToast("已移除音频，切回纯提词模式");
+  }
+
+  function handleSelectedAudioFile(file) {
+    if (!file) return;
+    const lower = (file.name || "").toLowerCase();
+    if (lower.endsWith(".ncm")) {
+      showToast("⚠️ 浏览器无法直接播放网易云 .ncm 加密文件，请换用 .mp3 / .m4a / .wav");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    attachAudioSource(url, file.name, true);
+    showToast(`✅ 已挂载「${file.name}」，点击「开始提词」自动同步！`);
+  }
+
+  function frameLoop(ts) {
+    if (!isPlaying) return;
+    if (audioReady && !bgmAudio.paused) {
+      currentTime = Math.max(0, bgmAudio.currentTime + lyricOffset);
+    } else {
+      if (lastFrameMs === null) lastFrameMs = ts;
+      const dt = Math.min(0.25, Math.max(0, (ts - lastFrameMs) / 1000)) * playbackRate;
+      lastFrameMs = ts;
+      currentTime += dt;
+    }
+
+    if (currentTime >= effectiveDuration) {
+      currentTime = effectiveDuration;
       updateProgressUI(false);
       stopPlay(true);
-      showToast("本轮提词播放完成啦！两只小羊为你鼓掌 👏");
+      showToast("本轮卡拉OK提词完成啦！两只小羊为你鼓掌 👏");
       return;
     }
 
     updateProgressUI(true);
+    rafId = requestAnimationFrame(frameLoop);
   }
 
   function togglePlay() {
     if (isPlaying) {
       stopPlay(false);
     } else {
-      if (currentTime >= TOTAL_DURATION) currentTime = 0;
+      if (currentTime >= effectiveDuration) currentTime = 0;
       isPlaying = true;
-      lastTickMs = Date.now();
+      lastFrameMs = null;
+      lastBeatIndex = -1;
       btnPlay.textContent = "⏸ 暂停提词";
       document.body.classList.add("is-playing");
+      if (audioReady) {
+        bgmAudio.playbackRate = playbackRate;
+        const targetAudioT = Math.max(0, currentTime - lyricOffset);
+        if (Math.abs(bgmAudio.currentTime - targetAudioT) > 0.25) {
+          bgmAudio.currentTime = targetAudioT;
+        }
+        bgmAudio.play().catch(() => {
+          showToast("音频自动播放受限，请再点一次「开始提词」");
+        });
+      }
       updateProgressUI(true);
       if (currentTime < 1) {
-        showToast("♪ 已开始提词！前奏 9 秒后自动滚动歌词");
+        showToast(audioReady ? "♪ 音乐 + 卡拉OK歌词已同步开唱！" : "♪ 已开启卡拉OK逐字变色！跟着亮色和节拍灯唱");
       }
-      if (playTimer) clearInterval(playTimer);
-      playTimer = setInterval(stepPlayback, 100);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(frameLoop);
     }
   }
 
   function stopPlay(finished) {
     isPlaying = false;
-    lastTickMs = null;
-    if (playTimer) {
-      clearInterval(playTimer);
-      playTimer = null;
+    lastFrameMs = null;
+    if (audioReady) bgmAudio.pause();
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
     }
     btnPlay.textContent = finished ? "▶ 重新提词" : "▶ 继续提词";
     if (currentTime === 0) btnPlay.textContent = "▶ 开始提词";
     document.body.classList.remove("is-playing");
-    updateNowPlayingBar();
+    beatDots.forEach(d => d.classList.remove("is-on"));
+    updateProgressUI(false);
   }
 
   function seekTo(sec) {
-    currentTime = Math.min(TOTAL_DURATION, Math.max(0, sec));
+    currentTime = Math.min(effectiveDuration, Math.max(0, sec));
+    if (audioReady) {
+      bgmAudio.currentTime = Math.max(0, currentTime - lyricOffset);
+    }
+    lastBeatIndex = -1;
     updateProgressUI(true);
   }
 
   function resetAll() {
     stopPlay(false);
     currentTime = 0;
+    if (audioReady) bgmAudio.currentTime = 0;
     activeLineNo = null;
-    document.querySelectorAll(".lyric-row.is-current").forEach(el => el.classList.remove("is-current"));
+    lastBeatIndex = -1;
+    document.querySelectorAll(".lyric-row").forEach(el => {
+      el.classList.remove("is-current", "is-sung");
+      const txt = el.querySelector(".l-text");
+      if (txt) txt.style.removeProperty("--k-pct");
+    });
     btnPlay.textContent = "▶ 开始提词";
     updateProgressUI(false);
-    // 立即打断可能还在滑行的自动滚动，干净利落回到顶部
     window.scrollTo({ top: 0, behavior: "auto" });
     showToast("↺ 已重置到 00:00，随时可以重新开唱");
   }
 
+  // 音频事件同步（真实音频结束 / 元数据加载时长）
+  bgmAudio.addEventListener("loadedmetadata", () => {
+    if (Number.isFinite(bgmAudio.duration) && bgmAudio.duration > 10) {
+      effectiveDuration = Math.max(TOTAL_DURATION, Math.ceil(bgmAudio.duration));
+      progressRange.max = String(effectiveDuration);
+      updateProgressUI(false);
+    }
+  });
+  bgmAudio.addEventListener("ended", () => {
+    if (isPlaying) stopPlay(true);
+  });
+
   // 事件绑定
   btnPlay.addEventListener("click", togglePlay);
   btnReset.addEventListener("click", resetAll);
+  btnAudio.addEventListener("click", () => audioFileInput.click());
+  audioFileInput.addEventListener("change", (e) => {
+    handleSelectedAudioFile(e.target.files && e.target.files[0]);
+    audioFileInput.value = "";
+  });
+  btnAudioRemove.addEventListener("click", detachAudio);
+  btnOffsetMinus.addEventListener("click", () => {
+    lyricOffset = Math.round((lyricOffset - 0.2) * 10) / 10;
+    offsetReadout.textContent = `${lyricOffset > 0 ? "+" : ""}${lyricOffset.toFixed(1)}s`;
+    updateProgressUI(false);
+  });
+  btnOffsetPlus.addEventListener("click", () => {
+    lyricOffset = Math.round((lyricOffset + 0.2) * 10) / 10;
+    offsetReadout.textContent = `${lyricOffset > 0 ? "+" : ""}${lyricOffset.toFixed(1)}s`;
+    updateProgressUI(false);
+  });
+
+  // 支持直接拖拽音频文件到网页窗口
+  window.addEventListener("dragover", (e) => {
+    e.preventDefault();
+  });
+  window.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleSelectedAudioFile(file);
+  });
+
+  // 线上部署时自动探测同目录 bgm.mp3（存在则开箱即用，无需手动选文件）
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    fetch("./bgm.mp3", { method: "HEAD" })
+      .then((res) => {
+        if (res.ok && !audioReady) {
+          attachAudioSource("./bgm.mp3", "bgm.mp3（已自动加载）", false);
+        }
+      })
+      .catch(() => {});
+  }
+
+  btnSpeed.addEventListener("click", () => {
+    const speeds = [1.0, 0.8, 1.2];
+    const nextIdx = (speeds.indexOf(playbackRate) + 1) % speeds.length;
+    playbackRate = speeds[nextIdx];
+    if (audioReady) bgmAudio.playbackRate = playbackRate;
+    const labels = { "1": "1.0× 原速", "0.8": "0.8× 慢练", "1.2": "1.2× 加快" };
+    btnSpeed.textContent = labels[String(playbackRate)];
+    btnSpeed.classList.toggle("active", playbackRate !== 1.0);
+    showToast(`已切换提词速度：${labels[String(playbackRate)]}`);
+  });
+  btnBeat.addEventListener("click", () => {
+    metronomeOn = !metronomeOn;
+    btnBeat.textContent = metronomeOn ? "🔔 节拍音开" : "🔇 节拍音";
+    btnBeat.classList.toggle("active", metronomeOn);
+    if (metronomeOn) {
+      playBeatClick(true);
+      showToast("已开启轻柔节拍提示音（每小节第1拍高音）");
+    } else {
+      showToast("已关闭节拍提示音");
+    }
+  });
   btnClear.addEventListener("click", () => {
     selectedMember = null;
     applyVisualState();
@@ -1695,6 +2158,9 @@
 
   progressRange.addEventListener("input", (e) => {
     currentTime = parseFloat(e.target.value);
+    if (audioReady) {
+      bgmAudio.currentTime = Math.max(0, currentTime - lyricOffset);
+    }
     updateProgressUI(false);
   });
 
