@@ -512,6 +512,34 @@
     border-color: #17492e;
   }
 
+  .btn-nudge {
+    background: #eef6ff;
+    color: #1b5fa8;
+    border: 1.5px solid #b8d6f6;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .btn-nudge:hover {
+    background: #dbeeff;
+    border-color: #7ab3ec;
+  }
+
+  .btn-cue {
+    background: #fff7e6;
+    color: #b45309;
+    border: 1.5px solid #f4d38a;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .btn-cue:hover {
+    background: #ffedcc;
+    border-color: #e5b856;
+  }
+
   .btn:active {
     transform: scale(0.96);
   }
@@ -1403,6 +1431,9 @@
       <div class="control-row-top">
         <button class="btn btn-play" id="btnPlay" type="button">▶ 开始提词</button>
         <button class="btn btn-ghost" id="btnReset" type="button">↺ 重置</button>
+        <button class="btn btn-nudge" id="btnNudgeBack" type="button" title="歌词快了？点这里往回退 0.5 秒（键盘 ←，按住 Shift 微调 0.2s）">⏪ -0.5s</button>
+        <button class="btn btn-nudge" id="btnNudgeFwd" type="button" title="歌词慢了？点这里往前赶 0.5 秒（键盘 →，按住 Shift 微调 0.2s）">+0.5s ⏩</button>
+        <button class="btn btn-cue" id="btnCueFirst" type="button" title="听见原曲唱出第一声「喜羊羊」的瞬间点它，误差直接压到 0.1s 内！">🎯 对准第1句</button>
         <button class="btn btn-mini" id="btnSpeed" type="button" title="切换慢练速度">1.0× 原速</button>
         <button class="btn btn-mini" id="btnBeat" type="button" title="开启轻柔节拍提示音（默认关闭）">🔇 节拍音</button>
         <div class="time-readout" id="timeReadout">00:00 / 02:44</div>
@@ -1478,9 +1509,9 @@
 
     <!-- ================= 排练小贴士 ================= -->
     <section class="tips-card" aria-label="排练贴士">
-      <div class="tip-item"><span>🌈</span><span><strong>卡拉OK变色：</strong>播放时当前句文字会从左到右实时变色，跟着亮色前沿张口就能稳稳卡拍。</span></div>
-      <div class="tip-item"><span>⏱️</span><span><strong>慢练 & 节拍灯：</strong>乐感不稳的同事可切到 <strong>0.8× 慢练</strong>，并打开右上角 <strong>节拍音</strong> 或盯住右上角 4 颗节拍灯。</span></div>
-      <div class="tip-item"><span>🎉</span><span><strong>合唱与领唱：</strong>KTV 大字台会提前预告下一句是谁唱；标有“领唱”的点名句由本人起头带节奏。</span></div>
+      <div class="tip-item"><span>🎯</span><span><strong>一招对齐原曲：</strong>先播原曲，等听见第一声「喜羊羊」瞬间点顶部 <strong>🎯 对准第1句</strong>（比从 00:00 抢点准得多！）；之后差半拍就点 <strong>⏪ -0.5s / +0.5s ⏩</strong>（或按键盘 <strong>← / →</strong>，加 Shift 可微调 0.2s）。</span></div>
+      <div class="tip-item"><span>⏱️</span><span><strong>慢练 & 节拍灯：</strong>乐感不稳的同事可切到 <strong>0.8× 慢练</strong>，并打开 <strong>节拍音</strong> 或盯住 KTV 大字台右上角 4 颗节拍灯。</span></div>
+      <div class="tip-item"><span>🎉</span><span><strong>合唱与领唱：</strong>KTV 大字台会提前预告下一句是谁唱；排练中直接点击任意一句歌词，也能瞬间重对齐到那一句。</span></div>
     </section>
 
     <footer class="footer">
@@ -1638,6 +1669,9 @@
   const lyricsGroups = document.getElementById("lyricsGroups");
   const btnPlay = document.getElementById("btnPlay");
   const btnReset = document.getElementById("btnReset");
+  const btnNudgeBack = document.getElementById("btnNudgeBack");
+  const btnNudgeFwd = document.getElementById("btnNudgeFwd");
+  const btnCueFirst = document.getElementById("btnCueFirst");
   const btnSpeed = document.getElementById("btnSpeed");
   const btnBeat = document.getElementById("btnBeat");
   const btnClear = document.getElementById("btnClear");
@@ -2050,9 +2084,42 @@
     showToast("↺ 已重置到 00:00，随时可以重新开唱");
   }
 
+  function fmtTimeDec(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = (s % 60).toFixed(1).padStart(4, "0");
+    return String(m).padStart(2, "0") + ":" + r;
+  }
+
+  function nudgeTime(delta) {
+    currentTime = Math.min(TOTAL_DURATION, Math.max(0, currentTime + delta));
+    lastBeatIndex = -1;
+    lastFrameMs = null;
+    updateProgressUI(true);
+    const dir = delta < 0 ? `⏪ 已往回退 ${Math.abs(delta).toFixed(1)}s` : `⏩ 已往前赶 ${delta.toFixed(1)}s`;
+    showToast(`${dir} → ${fmtTimeDec(currentTime)}`);
+  }
+
   // 事件绑定
   btnPlay.addEventListener("click", togglePlay);
   btnReset.addEventListener("click", resetAll);
+  btnNudgeBack.addEventListener("click", () => nudgeTime(-0.5));
+  btnNudgeFwd.addEventListener("click", () => nudgeTime(0.5));
+  btnCueFirst.addEventListener("click", () => {
+    const firstSec = ALL_LINES[0].sec;
+    currentTime = firstSec;
+    lastBeatIndex = -1;
+    lastFrameMs = null;
+    if (!isPlaying) {
+      isPlaying = true;
+      btnPlay.textContent = "⏸ 暂停提词";
+      document.body.classList.add("is-playing");
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(frameLoop);
+    }
+    updateProgressUI(true);
+    showToast(`🎯 已精准卡到第1句「喜羊羊」（${fmtTimeDec(firstSec)}）开唱！`);
+  });
 
   btnSpeed.addEventListener("click", () => {
     const speeds = [1.0, 0.8, 1.2];
@@ -2079,7 +2146,7 @@
     applyVisualState();
   });
 
-  // 键盘快捷键：空格暂停/继续，R 一键重置
+  // 键盘快捷键：空格暂停/继续，R 一键重置，←/→ 微调 0.5s（Shift+←/→ 微调 0.2s）
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "textarea" || tag === "select") return;
@@ -2089,6 +2156,12 @@
     } else if (e.key && e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
       resetAll();
+    } else if (e.code === "ArrowLeft" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      nudgeTime(e.shiftKey ? -0.2 : -0.5);
+    } else if (e.code === "ArrowRight" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      nudgeTime(e.shiftKey ? 0.2 : 0.5);
     }
   });
 
