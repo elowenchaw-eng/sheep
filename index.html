@@ -332,13 +332,13 @@
   .ktv-stage {
     display: none;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px 18px 13px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #102a1d 0%, #143628 52%, #0f2c3f 100%);
-    border: 1.5px solid rgba(114, 224, 152, 0.35);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(16, 42, 29, 0.22);
-    color: #eef9f2;
+    gap: 6px;
+    padding: 10px 16px 10px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #0d261a 0%, #123626 52%, #0e2b3e 100%);
+    border: 1.5px solid rgba(114, 224, 152, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 20px rgba(16, 42, 29, 0.22);
+    color: #f4fcf7;
     position: relative;
     overflow: hidden;
   }
@@ -358,29 +358,31 @@
   .ktv-meta-left {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
   }
 
   .np-tag {
     flex-shrink: 0;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 3px 10px;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 4px 14px;
     border-radius: var(--radius-pill);
     background: var(--k-accent, #38d97c);
-    color: #0e2418;
-    letter-spacing: 0.02em;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.32);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
   }
 
   .ktv-countdown-badge {
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: #ffe28a;
-    background: rgba(255, 226, 138, 0.14);
-    border: 1px solid rgba(255, 226, 138, 0.35);
-    padding: 2px 9px;
+    color: #fff0a8;
+    background: rgba(255, 226, 138, 0.18);
+    border: 1px solid rgba(255, 226, 138, 0.45);
+    padding: 3px 10px;
     border-radius: var(--radius-pill);
     white-space: nowrap;
   }
@@ -388,64 +390,76 @@
   .ktv-beats {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     flex-shrink: 0;
   }
 
   .beat-dot {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.25);
     transition: transform 0.08s ease, background 0.08s ease, box-shadow 0.08s ease;
   }
 
   .beat-dot.is-on {
     background: #ffd859;
-    transform: scale(1.38);
-    box-shadow: 0 0 10px rgba(255, 216, 89, 0.9);
+    transform: scale(1.4);
+    box-shadow: 0 0 11px rgba(255, 216, 89, 0.95);
   }
 
   .beat-dot.is-strong.is-on {
     background: #6bf09f;
-    box-shadow: 0 0 12px rgba(107, 240, 159, 0.95);
+    box-shadow: 0 0 13px rgba(107, 240, 159, 1);
   }
 
   .ktv-main {
     text-align: center;
-    padding: 4px 2px 2px;
-    min-height: 44px;
+    padding: 2px 2px 1px;
+    min-height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .ktv-curr-text {
+  .ktv-sweep {
+    position: relative;
     display: inline-block;
-    font-size: clamp(21px, 3.6vw, 31px);
+    font-size: clamp(21px, 3.4vw, 30px);
     font-weight: 900;
-    line-height: 1.32;
+    line-height: 1.3;
     letter-spacing: 0.04em;
-    background-image: linear-gradient(
-      90deg,
-      var(--k-fill, #6bf09f) 0%,
-      var(--k-fill-2, #ffd859) var(--k-pct, 0%),
-      rgba(255, 255, 255, 0.42) var(--k-pct, 0%),
-      rgba(255, 255, 255, 0.42) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+    white-space: pre-wrap;
     word-break: break-word;
   }
 
-  .ktv-curr-text.is-wait {
-    background-image: none;
+  .ktv-text-base {
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .ktv-text-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--k-fill, #ffd859);
+    clip-path: inset(0 calc(100% - var(--k-pct, 0%)) 0 0);
+    text-shadow: 0 0 12px rgba(255, 224, 102, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ktv-sweep.is-wait .ktv-text-base {
     color: #fff3bd;
-    -webkit-text-fill-color: #fff3bd;
-    font-size: clamp(18px, 3vw, 24px);
+    font-size: clamp(18px, 2.9vw, 24px);
+  }
+
+  .ktv-sweep.is-wait .ktv-text-fill {
+    display: none;
   }
 
   .ktv-next {
@@ -453,17 +467,29 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-size: 13px;
-    color: rgba(235, 247, 240, 0.72);
-    border-top: 1px dashed rgba(255, 255, 255, 0.14);
-    padding-top: 7px;
+    font-size: 13.5px;
+    color: rgba(242, 250, 245, 0.9);
+    border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    padding-top: 5px;
     flex-wrap: wrap;
     text-align: center;
   }
 
   .ktv-next strong {
-    color: #a8f0c3;
-    font-weight: 700;
+    color: #ffe066;
+    font-weight: 800;
+  }
+
+  .sub-tools-card {
+    margin: -8px auto 18px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(78, 184, 110, 0.2);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .btn-mini {
@@ -869,39 +895,69 @@
     box-shadow: inset 5px 0 0 var(--row-color, var(--grass-main));
   }
 
-  /* 模拟提词播放当前行 + 逐字卡拉OK扫色 */
+  /* 模拟提词播放当前行 + 双层 clip-path 卡拉OK扫色（零透明消失Bug） */
   .lyric-row.is-current {
-    background: linear-gradient(90deg, rgba(16, 42, 29, 0.08) 0%, rgba(82, 197, 116, 0.14) 55%, rgba(125, 211, 252, 0.14) 100%);
+    background: linear-gradient(90deg, rgba(16, 42, 29, 0.08) 0%, rgba(82, 197, 116, 0.15) 55%, rgba(125, 211, 252, 0.16) 100%);
     box-shadow: inset 6px 0 0 var(--row-k-accent, #2fa859);
     opacity: 1 !important;
   }
 
-  .lyric-row.is-current .l-text {
-    font-weight: 900;
-    font-size: 17px;
+  .l-text-wrap {
+    position: relative;
     display: inline-block;
     width: fit-content;
     max-width: 100%;
-    background-image: linear-gradient(
-      90deg,
-      var(--row-k-fill, #17a34a) 0%,
-      var(--row-k-fill-2, #0d8bd9) var(--k-pct, 0%),
-      #9cb0a5 var(--k-pct, 0%),
-      #9cb0a5 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    transform: translateX(3px);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.45;
   }
 
-  .lyric-row.is-sung .l-text {
-    color: #6f8679;
+  .l-text-base {
+    color: var(--text-main);
+    display: inline-block;
+  }
+
+  .l-text-fill {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: var(--row-k-fill, #15a34a);
+    clip-path: inset(0 calc(100% - var(--k-pct, 0%)) 0 0);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lyric-row.is-chorus .l-text-base {
+    color: #2b4a5e;
+    font-weight: 600;
+  }
+
+  .lyric-row.is-current .l-text-wrap {
+    transform: translateX(3px);
+    font-size: 17px;
+    font-weight: 900;
+  }
+
+  .lyric-row.is-current .l-text-base {
+    color: #7c9184;
+  }
+
+  .lyric-row.is-current .l-text-fill {
+    display: inline-block;
+  }
+
+  .lyric-row.is-sung .l-text-base {
+    color: #465d50;
   }
 
   .lyric-row.is-sung {
-    opacity: 0.82;
+    opacity: 0.92;
   }
 
   .l-idx {
@@ -933,9 +989,9 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 3px 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 11px;
     border-radius: var(--radius-pill);
     white-space: nowrap;
     width: fit-content;
@@ -943,28 +999,27 @@
   }
 
   .singer-badge.chorus {
-    background: #e6f4ff;
-    color: #266b9a;
-    border: 1px solid #c5e3fa;
+    background: #dff0ff;
+    color: #165585;
+    border: 1.5px solid #9fd0f7;
   }
 
   .singer-badge.solo {
     background: var(--row-bg);
     color: var(--row-color);
-    border: 1px solid var(--row-border);
+    border: 1.5px solid var(--row-color);
   }
 
-  .l-text {
-    font-size: 15.5px;
-    font-weight: 600;
-    color: var(--text-main);
-    transition: transform 0.16s ease, color 0.16s ease;
-    line-height: 1.45;
+  .lyric-row.is-current .singer-badge.solo {
+    background: var(--row-color);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   }
 
-  .lyric-row.is-chorus .l-text {
-    color: #2b4a5e;
-    font-weight: 500;
+  .lyric-row.is-current .singer-badge.chorus {
+    background: #166cb0;
+    color: #ffffff;
+    border-color: #166cb0;
   }
 
   /* ================= 排练贴士 & 页脚 ================= */
@@ -1037,7 +1092,7 @@
     .l-idx { grid-area: idx; }
     .l-time { grid-area: time; }
     .singer-badge { grid-area: badge; }
-    .l-text { grid-area: text; font-size: 15px; padding-left: 4px; }
+    .l-text-wrap { grid-area: text; font-size: 15px; padding-left: 4px; }
 
     .meadow-stage {
       height: 148px;
@@ -1117,12 +1172,13 @@
       box-shadow: none !important;
       break-inside: avoid;
     }
-    .lyric-row.is-current .l-text,
-    .ktv-curr-text {
-      background-image: none !important;
+    .l-text-fill,
+    .ktv-text-fill,
+    .sub-tools-card {
+      display: none !important;
+    }
+    .l-text-base {
       color: #111111 !important;
-      -webkit-text-fill-color: #111111 !important;
-      filter: none !important;
     }
     .tips-card {
       break-inside: avoid;
@@ -1383,11 +1439,16 @@
           </div>
         </div>
         <div class="ktv-main">
-          <span class="ktv-curr-text" id="ktvCurrText">点击「开始提词」，跟着变色唱就行</span>
+          <span class="ktv-sweep is-wait" id="ktvCurrSweep">
+            <span class="ktv-text-base" id="ktvCurrBase">点击「开始提词」，跟着变色唱就行</span>
+            <span class="ktv-text-fill" id="ktvCurrFill" aria-hidden="true">点击「开始提词」，跟着变色唱就行</span>
+          </span>
         </div>
         <div class="ktv-next" id="ktvNext">下一句：<strong>全员合唱</strong> · 喜羊羊 美羊羊 懒羊羊 沸羊羊</div>
       </div>
+    </section>
 
+    <section class="sub-tools-card" aria-label="视图筛选与网易云试听">
       <div class="control-row-bottom">
         <div class="filter-group" role="tablist" aria-label="视图筛选">
           <button class="chip-filter active" data-filter="all" type="button">全部歌词 (39)</button>
@@ -1400,7 +1461,7 @@
         </div>
       </div>
 
-      <details style="margin-top:4px;border:1px solid rgba(78,184,110,0.22);border-radius:12px;background:#f7fcf9;padding:6px 10px;">
+      <details style="border:1px solid rgba(78,184,110,0.22);border-radius:11px;background:#f7fcf9;padding:6px 10px;">
         <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#225c39;user-select:none;">🎧 网易云官方试听条（点击展开 · 若遇版权提示请在网易云 App 播放）</summary>
         <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;align-items:center;">
           <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="86" style="max-width:460px;border-radius:10px;" src="https://music.163.com/outchain/player?type=2&id=2652410536&auto=0&height=66" title="网易云音乐官方外链播放器 - 别看我只是一只羊"></iframe>
@@ -1611,9 +1672,12 @@
   const timeReadout = document.getElementById("timeReadout");
   const progressRange = document.getElementById("progressRange");
   const ktvStage = document.getElementById("ktvStage");
+  const controlBar = document.querySelector(".control-bar");
   const npTag = document.getElementById("npTag");
   const ktvCountdown = document.getElementById("ktvCountdown");
-  const ktvCurrText = document.getElementById("ktvCurrText");
+  const ktvCurrSweep = document.getElementById("ktvCurrSweep");
+  const ktvCurrBase = document.getElementById("ktvCurrBase");
+  const ktvCurrFill = document.getElementById("ktvCurrFill");
   const ktvNext = document.getElementById("ktvNext");
   const beatDots = Array.from(document.querySelectorAll("#ktvBeats .beat-dot"));
   const toastEl = document.getElementById("toast");
@@ -1739,7 +1803,10 @@
           <span class="l-idx">${line.no}</span>
           <span class="l-time">${line.ts}</span>
           <span class="singer-badge ${line.role}">${badgeLabel}</span>
-          <span class="l-text">${line.text}</span>
+          <span class="l-text-wrap">
+            <span class="l-text-base">${line.text}</span>
+            <span class="l-text-fill" aria-hidden="true">${line.text}</span>
+          </span>
         `;
 
         row.addEventListener("click", () => {
@@ -1806,7 +1873,7 @@
     applyVisualState();
     const firstRow = document.querySelector(`.lyric-row[data-role="solo"][data-singer="${name}"]:not(.is-hidden)`);
     if (firstRow) {
-      firstRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      scrollRowSafely(firstRow);
     }
     showToast(`已高亮「${name}」的 2 句独唱/领唱`);
   }
@@ -1832,6 +1899,15 @@
     }
   }
 
+  function scrollRowSafely(el) {
+    if (!el) return;
+    const barRect = controlBar ? controlBar.getBoundingClientRect() : { bottom: 0 };
+    const safeTop = Math.max(12, barRect.bottom + 98); // 给上一句（如老周/老王）留出约2行可见空间
+    const elTop = el.getBoundingClientRect().top + window.scrollY;
+    const targetY = Math.max(0, elTop - safeTop);
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  }
+
   function updateKtvStage(line, linePct) {
     if (!isPlaying && currentTime === 0) {
       ktvStage.classList.remove("show");
@@ -1843,12 +1919,14 @@
     if (currentTime < firstStart - 0.05) {
       const remain = Math.max(0.1, firstStart - currentTime);
       const secLeft = Math.ceil(remain);
-      npTag.textContent = "前奏";
-      ktvStage.style.setProperty("--k-accent", "#ffd859");
+      npTag.textContent = "⏳ 前奏";
+      ktvStage.style.setProperty("--k-accent", "#d97706");
       ktvCountdown.textContent = secLeft <= 3 ? `预备！${secLeft} 秒后进唱` : `距开唱 ${secLeft} 秒`;
-      ktvCurrText.classList.add("is-wait");
-      ktvCurrText.textContent = secLeft <= 3 ? `● ${secLeft} ● 准备张口！` : `前奏进行中 · ${secLeft}s 后全员开唱`;
-      ktvCurrText.style.setProperty("--k-pct", "0%");
+      ktvCurrSweep.classList.add("is-wait");
+      const waitTxt = secLeft <= 3 ? `● ${secLeft} ● 准备张口！` : `前奏进行中 · ${secLeft}s 后全员开唱`;
+      ktvCurrBase.textContent = waitTxt;
+      ktvCurrFill.textContent = waitTxt;
+      ktvCurrFill.style.setProperty("--k-pct", "0%");
       ktvNext.innerHTML = `第一句：<strong>全员合唱</strong> · ${ALL_LINES[0].text}`;
       return;
     }
@@ -1857,19 +1935,17 @@
     const idx = ALL_LINES.findIndex(l => l.no === line.no);
     const nextLine = idx >= 0 ? ALL_LINES[idx + 1] : null;
     const isSolo = line.role === "solo";
-    const accent = isSolo ? MEMBER_MAP[line.singer].color : "#4be38a";
-    const fill1 = isSolo ? MEMBER_MAP[line.singer].color : "#5bf097";
-    const fill2 = isSolo ? "#ffe066" : "#59d2ff";
+    const accent = isSolo ? MEMBER_MAP[line.singer].color : "#1ea859";
 
     ktvStage.style.setProperty("--k-accent", accent);
-    ktvStage.style.setProperty("--k-fill", fill1);
-    ktvStage.style.setProperty("--k-fill-2", fill2);
-    npTag.textContent = isSolo ? (line.singer + (line.lead ? "·领唱" : "")) : "全员合唱";
-    npTag.style.color = isSolo ? "#ffffff" : "#0e2418";
+    ktvStage.style.setProperty("--k-fill", isSolo ? "#ffe066" : "#6bf09f");
+    npTag.textContent = isSolo ? ("🎤 " + line.singer + (line.lead ? "·领唱" : "")) : "👥 全员合唱";
+    npTag.style.color = "#ffffff";
 
-    ktvCurrText.classList.remove("is-wait");
-    ktvCurrText.textContent = line.text;
-    ktvCurrText.style.setProperty("--k-pct", `${linePct.toFixed(1)}%`);
+    ktvCurrSweep.classList.remove("is-wait");
+    ktvCurrBase.textContent = line.text;
+    ktvCurrFill.textContent = line.text;
+    ktvCurrFill.style.setProperty("--k-pct", `${linePct.toFixed(1)}%`);
 
     if (nextLine) {
       const gapToNext = nextLine.sec - currentTime;
@@ -1889,9 +1965,10 @@
   }
 
   function updateProgressUI(autoScroll = false) {
-    timeReadout.textContent = `${fmtTime(currentTime)} / ${fmtTime(TOTAL_DURATION)}`;
+    timeReadout.textContent = `${fmtTime(currentTime)} / ${fmtTime(effectiveDuration)}`;
+    progressRange.max = String(effectiveDuration);
     progressRange.value = String(currentTime);
-    const pct = Math.min(100, Math.max(0, (currentTime / TOTAL_DURATION) * 100));
+    const pct = Math.min(100, Math.max(0, (currentTime / effectiveDuration) * 100));
     progressRange.style.setProperty("--pct", pct.toFixed(2) + "%");
 
     const nextNo = findActiveLineNo(currentTime);
@@ -1902,14 +1979,14 @@
         el.classList.toggle("is-current", no === activeLineNo);
         el.classList.toggle("is-sung", activeLineNo !== null && no < activeLineNo);
         if (no !== activeLineNo) {
-          const txt = el.querySelector(".l-text");
-          if (txt) txt.style.removeProperty("--k-pct");
+          const fill = el.querySelector(".l-text-fill");
+          if (fill) fill.style.removeProperty("--k-pct");
         }
       });
       if (activeLineNo !== null) {
         const curEl = document.querySelector(`.lyric-row[data-no="${activeLineNo}"]`);
         if (curEl && autoScroll && !curEl.classList.contains("is-hidden")) {
-          curEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          scrollRowSafely(curEl);
         }
       }
     }
@@ -1919,8 +1996,8 @@
     if (line) {
       const dur = Math.max(0.5, line.endSec - line.sec);
       linePct = Math.min(100, Math.max(0, ((currentTime - line.sec) / dur) * 100));
-      const curTextEl = document.querySelector(`.lyric-row[data-no="${activeLineNo}"] .l-text`);
-      if (curTextEl) curTextEl.style.setProperty("--k-pct", `${linePct.toFixed(1)}%`);
+      const curFillEl = document.querySelector(`.lyric-row[data-no="${activeLineNo}"] .l-text-fill`);
+      if (curFillEl) curFillEl.style.setProperty("--k-pct", `${linePct.toFixed(1)}%`);
     }
 
     updateBeatVisual(currentTime);
@@ -2055,8 +2132,8 @@
     lastBeatIndex = -1;
     document.querySelectorAll(".lyric-row").forEach(el => {
       el.classList.remove("is-current", "is-sung");
-      const txt = el.querySelector(".l-text");
-      if (txt) txt.style.removeProperty("--k-pct");
+      const fill = el.querySelector(".l-text-fill");
+      if (fill) fill.style.removeProperty("--k-pct");
     });
     btnPlay.textContent = "▶ 开始提词";
     updateProgressUI(false);
