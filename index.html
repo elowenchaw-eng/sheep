@@ -1403,26 +1403,12 @@
       <div class="control-row-top">
         <button class="btn btn-play" id="btnPlay" type="button">▶ 开始提词</button>
         <button class="btn btn-ghost" id="btnReset" type="button">↺ 重置</button>
-        <button class="btn btn-mini" id="btnAudio" type="button" title="选择本地 MP3/M4A/WAV 音频，点开始自动同步播放">🎵 挂载音频</button>
-        <input id="audioFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.ncm" hidden />
         <button class="btn btn-mini" id="btnSpeed" type="button" title="切换慢练速度">1.0× 原速</button>
         <button class="btn btn-mini" id="btnBeat" type="button" title="开启轻柔节拍提示音（默认关闭）">🔇 节拍音</button>
         <div class="time-readout" id="timeReadout">00:00 / 02:44</div>
         <div class="progress-wrap">
           <input id="progressRange" class="progress-range" type="range" min="0" max="164" step="0.05" value="0" aria-label="播放进度" />
         </div>
-      </div>
-
-      <audio id="bgmAudio" preload="metadata" hidden></audio>
-      <div id="audioSyncBar" style="display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;border-radius:11px;background:#eefaf2;border:1px solid rgba(78,184,110,0.3);font-size:12px;color:#1d5432;">
-        <span id="audioFileLabel">🎵 已挂载音频，点「开始提词」自动同步播放</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;">
-          <span style="color:#536b5d;">歌词微调：</span>
-          <button class="btn btn-mini" id="btnOffsetMinus" type="button" style="padding:2px 8px;font-size:11.5px;">-0.2s</button>
-          <strong id="offsetReadout" style="min-width:42px;text-align:center;font-variant-numeric:tabular-nums;">0.0s</strong>
-          <button class="btn btn-mini" id="btnOffsetPlus" type="button" style="padding:2px 8px;font-size:11.5px;">+0.2s</button>
-          <button class="btn btn-mini" id="btnAudioRemove" type="button" style="padding:2px 8px;font-size:11.5px;color:#c2412d;border-color:#f5c2b8;background:#fff4f2;">移除</button>
-        </span>
       </div>
 
       <div class="ktv-stage" id="ktvStage" aria-live="polite">
@@ -1466,7 +1452,7 @@
         <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;align-items:center;">
           <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="86" style="max-width:460px;border-radius:10px;" src="https://music.163.com/outchain/player?type=2&id=2652410536&auto=0&height=66" title="网易云音乐官方外链播放器 - 别看我只是一只羊"></iframe>
           <div style="font-size:11.5px;color:#5c7466;text-align:center;line-height:1.45;">
-            提示：网易云外链播放器受浏览器跨域限制，无法由「开始提词」按钮自动遥控进度；如需<strong>一键真同步</strong>，请点上方「🎵 挂载音频」拖入 <code>.mp3 / .m4a / .wav</code> 文件（或 <a href="https://music.163.com/song?id=2652410536" target="_blank" rel="noopener noreferrer" style="color:#2b7de9;font-weight:600;text-decoration:none;">在网易云打开原曲 ↗</a>）。
+            提示：点上方播放键（或 <a href="https://music.163.com/song?id=2652410536" target="_blank" rel="noopener noreferrer" style="color:#2b7de9;font-weight:600;text-decoration:none;">在网易云打开原曲 ↗</a>）听原唱，同时点「▶ 开始提词」跟着变色文字和节拍灯唱。
           </div>
         </div>
       </details>
@@ -1647,24 +1633,11 @@
   let metronomeOn = false;
   let audioCtx = null;
   let lastBeatIndex = -1;
-  let audioReady = false;
-  let audioObjectUrl = null;
-  let lyricOffset = 0; // 秒，正数=歌词延后，负数=歌词提前
-  let effectiveDuration = TOTAL_DURATION;
 
   const memberGrid = document.getElementById("memberGrid");
   const lyricsGroups = document.getElementById("lyricsGroups");
   const btnPlay = document.getElementById("btnPlay");
   const btnReset = document.getElementById("btnReset");
-  const btnAudio = document.getElementById("btnAudio");
-  const audioFileInput = document.getElementById("audioFileInput");
-  const bgmAudio = document.getElementById("bgmAudio");
-  const audioSyncBar = document.getElementById("audioSyncBar");
-  const audioFileLabel = document.getElementById("audioFileLabel");
-  const btnOffsetMinus = document.getElementById("btnOffsetMinus");
-  const btnOffsetPlus = document.getElementById("btnOffsetPlus");
-  const offsetReadout = document.getElementById("offsetReadout");
-  const btnAudioRemove = document.getElementById("btnAudioRemove");
   const btnSpeed = document.getElementById("btnSpeed");
   const btnBeat = document.getElementById("btnBeat");
   const btnClear = document.getElementById("btnClear");
@@ -1965,10 +1938,9 @@
   }
 
   function updateProgressUI(autoScroll = false) {
-    timeReadout.textContent = `${fmtTime(currentTime)} / ${fmtTime(effectiveDuration)}`;
-    progressRange.max = String(effectiveDuration);
+    timeReadout.textContent = `${fmtTime(currentTime)} / ${fmtTime(TOTAL_DURATION)}`;
     progressRange.value = String(currentTime);
-    const pct = Math.min(100, Math.max(0, (currentTime / effectiveDuration) * 100));
+    const pct = Math.min(100, Math.max(0, (currentTime / TOTAL_DURATION) * 100));
     progressRange.style.setProperty("--pct", pct.toFixed(2) + "%");
 
     const nextNo = findActiveLineNo(currentTime);
@@ -2004,63 +1976,15 @@
     updateKtvStage(line, linePct);
   }
 
-  function attachAudioSource(src, label, isObjectUrl) {
-    if (audioObjectUrl && audioObjectUrl !== src) {
-      URL.revokeObjectURL(audioObjectUrl);
-      audioObjectUrl = null;
-    }
-    if (isObjectUrl) audioObjectUrl = src;
-    bgmAudio.src = src;
-    bgmAudio.playbackRate = playbackRate;
-    audioReady = true;
-    audioSyncBar.style.display = "flex";
-    audioFileLabel.textContent = `🎵 已挂载：${label}（点开始自动同步播放）`;
-    btnAudio.textContent = "🎵 已挂音频";
-    btnAudio.classList.add("active");
-  }
-
-  function detachAudio() {
-    bgmAudio.pause();
-    bgmAudio.removeAttribute("src");
-    bgmAudio.load();
-    if (audioObjectUrl) {
-      URL.revokeObjectURL(audioObjectUrl);
-      audioObjectUrl = null;
-    }
-    audioReady = false;
-    effectiveDuration = TOTAL_DURATION;
-    progressRange.max = String(TOTAL_DURATION);
-    audioSyncBar.style.display = "none";
-    btnAudio.textContent = "🎵 挂载音频";
-    btnAudio.classList.remove("active");
-    showToast("已移除音频，切回纯提词模式");
-  }
-
-  function handleSelectedAudioFile(file) {
-    if (!file) return;
-    const lower = (file.name || "").toLowerCase();
-    if (lower.endsWith(".ncm")) {
-      showToast("⚠️ 浏览器无法直接播放网易云 .ncm 加密文件，请换用 .mp3 / .m4a / .wav");
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    attachAudioSource(url, file.name, true);
-    showToast(`✅ 已挂载「${file.name}」，点击「开始提词」自动同步！`);
-  }
-
   function frameLoop(ts) {
     if (!isPlaying) return;
-    if (audioReady && !bgmAudio.paused) {
-      currentTime = Math.max(0, bgmAudio.currentTime + lyricOffset);
-    } else {
-      if (lastFrameMs === null) lastFrameMs = ts;
-      const dt = Math.min(0.25, Math.max(0, (ts - lastFrameMs) / 1000)) * playbackRate;
-      lastFrameMs = ts;
-      currentTime += dt;
-    }
+    if (lastFrameMs === null) lastFrameMs = ts;
+    const dt = Math.min(0.25, Math.max(0, (ts - lastFrameMs) / 1000)) * playbackRate;
+    lastFrameMs = ts;
+    currentTime += dt;
 
-    if (currentTime >= effectiveDuration) {
-      currentTime = effectiveDuration;
+    if (currentTime >= TOTAL_DURATION) {
+      currentTime = TOTAL_DURATION;
       updateProgressUI(false);
       stopPlay(true);
       showToast("本轮卡拉OK提词完成啦！两只小羊为你鼓掌 👏");
@@ -2075,25 +1999,15 @@
     if (isPlaying) {
       stopPlay(false);
     } else {
-      if (currentTime >= effectiveDuration) currentTime = 0;
+      if (currentTime >= TOTAL_DURATION) currentTime = 0;
       isPlaying = true;
       lastFrameMs = null;
       lastBeatIndex = -1;
       btnPlay.textContent = "⏸ 暂停提词";
       document.body.classList.add("is-playing");
-      if (audioReady) {
-        bgmAudio.playbackRate = playbackRate;
-        const targetAudioT = Math.max(0, currentTime - lyricOffset);
-        if (Math.abs(bgmAudio.currentTime - targetAudioT) > 0.25) {
-          bgmAudio.currentTime = targetAudioT;
-        }
-        bgmAudio.play().catch(() => {
-          showToast("音频自动播放受限，请再点一次「开始提词」");
-        });
-      }
       updateProgressUI(true);
       if (currentTime < 1) {
-        showToast(audioReady ? "♪ 音乐 + 卡拉OK歌词已同步开唱！" : "♪ 已开启卡拉OK逐字变色！跟着亮色和节拍灯唱");
+        showToast("♪ 已开启卡拉OK逐字变色！跟着亮色和节拍灯唱");
       }
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(frameLoop);
@@ -2103,7 +2017,6 @@
   function stopPlay(finished) {
     isPlaying = false;
     lastFrameMs = null;
-    if (audioReady) bgmAudio.pause();
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
@@ -2116,10 +2029,7 @@
   }
 
   function seekTo(sec) {
-    currentTime = Math.min(effectiveDuration, Math.max(0, sec));
-    if (audioReady) {
-      bgmAudio.currentTime = Math.max(0, currentTime - lyricOffset);
-    }
+    currentTime = Math.min(TOTAL_DURATION, Math.max(0, sec));
     lastBeatIndex = -1;
     updateProgressUI(true);
   }
@@ -2127,7 +2037,6 @@
   function resetAll() {
     stopPlay(false);
     currentTime = 0;
-    if (audioReady) bgmAudio.currentTime = 0;
     activeLineNo = null;
     lastBeatIndex = -1;
     document.querySelectorAll(".lyric-row").forEach(el => {
@@ -2141,64 +2050,14 @@
     showToast("↺ 已重置到 00:00，随时可以重新开唱");
   }
 
-  // 音频事件同步（真实音频结束 / 元数据加载时长）
-  bgmAudio.addEventListener("loadedmetadata", () => {
-    if (Number.isFinite(bgmAudio.duration) && bgmAudio.duration > 10) {
-      effectiveDuration = Math.max(TOTAL_DURATION, Math.ceil(bgmAudio.duration));
-      progressRange.max = String(effectiveDuration);
-      updateProgressUI(false);
-    }
-  });
-  bgmAudio.addEventListener("ended", () => {
-    if (isPlaying) stopPlay(true);
-  });
-
   // 事件绑定
   btnPlay.addEventListener("click", togglePlay);
   btnReset.addEventListener("click", resetAll);
-  btnAudio.addEventListener("click", () => audioFileInput.click());
-  audioFileInput.addEventListener("change", (e) => {
-    handleSelectedAudioFile(e.target.files && e.target.files[0]);
-    audioFileInput.value = "";
-  });
-  btnAudioRemove.addEventListener("click", detachAudio);
-  btnOffsetMinus.addEventListener("click", () => {
-    lyricOffset = Math.round((lyricOffset - 0.2) * 10) / 10;
-    offsetReadout.textContent = `${lyricOffset > 0 ? "+" : ""}${lyricOffset.toFixed(1)}s`;
-    updateProgressUI(false);
-  });
-  btnOffsetPlus.addEventListener("click", () => {
-    lyricOffset = Math.round((lyricOffset + 0.2) * 10) / 10;
-    offsetReadout.textContent = `${lyricOffset > 0 ? "+" : ""}${lyricOffset.toFixed(1)}s`;
-    updateProgressUI(false);
-  });
-
-  // 支持直接拖拽音频文件到网页窗口
-  window.addEventListener("dragover", (e) => {
-    e.preventDefault();
-  });
-  window.addEventListener("drop", (e) => {
-    e.preventDefault();
-    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (file) handleSelectedAudioFile(file);
-  });
-
-  // 线上部署时自动探测同目录 bgm.mp3（存在则开箱即用，无需手动选文件）
-  if (location.protocol === "http:" || location.protocol === "https:") {
-    fetch("./bgm.mp3", { method: "HEAD" })
-      .then((res) => {
-        if (res.ok && !audioReady) {
-          attachAudioSource("./bgm.mp3", "bgm.mp3（已自动加载）", false);
-        }
-      })
-      .catch(() => {});
-  }
 
   btnSpeed.addEventListener("click", () => {
     const speeds = [1.0, 0.8, 1.2];
     const nextIdx = (speeds.indexOf(playbackRate) + 1) % speeds.length;
     playbackRate = speeds[nextIdx];
-    if (audioReady) bgmAudio.playbackRate = playbackRate;
     const labels = { "1": "1.0× 原速", "0.8": "0.8× 慢练", "1.2": "1.2× 加快" };
     btnSpeed.textContent = labels[String(playbackRate)];
     btnSpeed.classList.toggle("active", playbackRate !== 1.0);
@@ -2235,9 +2094,6 @@
 
   progressRange.addEventListener("input", (e) => {
     currentTime = parseFloat(e.target.value);
-    if (audioReady) {
-      bgmAudio.currentTime = Math.max(0, currentTime - lyricOffset);
-    }
     updateProgressUI(false);
   });
 
