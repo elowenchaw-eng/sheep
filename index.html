@@ -720,7 +720,7 @@
     color: var(--text-muted);
   }
 
-  /* ================= 9 人分工卡片网格 ================= */
+  /* ================= 5 组两两组合分工卡片网格 ================= */
   .member-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -886,7 +886,7 @@
 
   .lyric-row {
     display: grid;
-    grid-template-columns: 36px 58px 118px 1fr;
+    grid-template-columns: 36px 58px 156px 1fr;
     align-items: center;
     gap: 10px;
     padding: 11px 18px;
@@ -1246,7 +1246,7 @@
         <span class="stat-pill">时长 <strong>2:44</strong></span>
         <span class="stat-pill">总歌词 <strong>39 行</strong></span>
         <span class="stat-pill">全员合唱 <strong>24 句</strong></span>
-        <span class="stat-pill">个人独唱 <strong>15 句</strong></span>
+        <span class="stat-pill">分组唱 <strong>15 句（5组各3句）</strong></span>
       </div>
     </div>
 
@@ -1474,11 +1474,11 @@
       <div class="control-row-bottom">
         <div class="filter-group" role="tablist" aria-label="视图筛选">
           <button class="chip-filter active" data-filter="all" type="button">全部歌词 (39)</button>
-          <button class="chip-filter" data-filter="solo" type="button">个人独唱 (15)</button>
+          <button class="chip-filter" data-filter="solo" type="button">分组唱 (15)</button>
           <button class="chip-filter" data-filter="chorus" type="button">全员合唱 (24)</button>
         </div>
         <div class="active-hint">
-          <span id="hintText">点击下方成员卡片，一键高亮 TA 的独唱句</span>
+          <span id="hintText">点击下方组合卡片，一键高亮该组的 3 句</span>
           <button id="btnClear" class="btn-clear" type="button">✕ 清除高亮</button>
         </div>
       </div>
@@ -1494,11 +1494,11 @@
       </details>
     </section>
 
-    <!-- ================= 9 人分工速查卡片 ================= -->
+    <!-- ================= 5 组两两组合速查卡片 ================= -->
     <section aria-labelledby="membersHeading">
       <div class="section-head">
-        <h2 class="section-title" id="membersHeading">🎵 9 人分工速查（独唱共 15 句）</h2>
-        <span class="section-tip">点选任意成员，自动定位并高亮</span>
+        <h2 class="section-title" id="membersHeading">🎵 5 组两两组合速查（每组 3 句）</h2>
+        <span class="section-tip">点选任意组合，自动定位并高亮</span>
       </div>
       <div class="member-grid" id="memberGrid"></div>
     </section>
@@ -1516,7 +1516,7 @@
     <section class="tips-card" aria-label="排练贴士">
       <div class="tip-item"><span>🎯</span><span><strong>一招对齐原曲：</strong>先播原曲，等听见第一声「喜羊羊」瞬间点顶部 <strong>🎯 对准第1句</strong>（比从 00:00 抢点准得多！）；之后差半拍就点 <strong>⏪ -0.5s / +0.5s ⏩</strong>（或按键盘 <strong>← / →</strong>，加 Shift 可微调 0.2s）。</span></div>
       <div class="tip-item"><span>⏱️</span><span><strong>慢练 & 节拍灯：</strong>乐感不稳的同事可切到 <strong>0.8× 慢练</strong>，并打开 <strong>节拍音</strong> 或盯住 KTV 大字台右上角 4 颗节拍灯。</span></div>
-      <div class="tip-item"><span>🎉</span><span><strong>合唱与接力：</strong>三段点名句与两段副歌均为全员合唱；KTV 大字台会提前预告下一句是谁唱，排练中直接点击任意一句歌词也能瞬间重对齐到那一句。</span></div>
+      <div class="tip-item"><span>🎉</span><span><strong>合唱与接力：</strong>三段点名句与两段副歌均为全员合唱；5 组两两组合每组 3 句（零连续、组内无重复），KTV 大字台会提前预告下一组。</span></div>
     </section>
 
     <footer class="footer">
@@ -1528,17 +1528,13 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  // 9 位成员配置（专属马卡龙色标，柔和易读、高对比度）
+  // 5 组两两组合配置（覆盖 9 人，专属高对比马卡龙色标）
   const MEMBERS = [
-    { name: "草莓",   color: "#d94f70", bg: "#fff1f4", border: "#f7c2cf" },
-    { name: "老王",   color: "#2b7de9", bg: "#eff6ff", border: "#bfd9fa" },
-    { name: "大洋",   color: "#0e9aa7", bg: "#ecfafb", border: "#b3e6eb" },
-    { name: "小秋",   color: "#d97706", bg: "#fff8eb", border: "#f7daa1" },
-    { name: "老周",   color: "#3b8f4e", bg: "#effaf2", border: "#b9e4c4" },
-    { name: "刘苏",   color: "#7c52cc", bg: "#f6f1ff", border: "#d6c3f7" },
-    { name: "大哥",   color: "#c2593f", bg: "#fff3ef", border: "#f2c6b8" },
-    { name: "周世娇", color: "#c2418a", bg: "#fff0f8", border: "#f5c1de" },
-    { name: "畅",     color: "#256d85", bg: "#edf6f9", border: "#b7dce7" }
+    { name: "畅 & 大洋",     color: "#256d85", bg: "#edf6f9", border: "#b7dce7" },
+    { name: "大哥",          color: "#c2593f", bg: "#fff3ef", border: "#f2c6b8" },
+    { name: "老周 & 周世娇", color: "#3b8f4e", bg: "#effaf2", border: "#b9e4c4" },
+    { name: "刘苏 & 小秋",   color: "#7c52cc", bg: "#f6f1ff", border: "#d6c3f7" },
+    { name: "老王 & 草莓",   color: "#d94f70", bg: "#fff1f4", border: "#f7c2cf" }
   ];
 
   const MEMBER_MAP = Object.fromEntries(MEMBERS.map((m, i) => [m.name, { ...m, order: i + 1 }]));
@@ -1558,18 +1554,18 @@
     },
     {
       id: "verse1",
-      title: "主歌 A1 · 接力独唱",
+      title: "主歌 A1 · 接力分组唱",
       isChorusGroup: false,
       rangeLabel: "00:19 – 00:50",
       lines: [
-        { no: 3,  sec: 19.56, ts: "00:19", singer: "老周",   role: "solo", text: "别看我只是一只羊" },
-        { no: 4,  sec: 23.56, ts: "00:23", singer: "畅",     role: "solo", text: "绿草因为我变得更香" },
-        { no: 5,  sec: 27.41, ts: "00:27", singer: "大洋",   role: "solo", text: "天空因为我变得更蓝" },
-        { no: 6,  sec: 31.41, ts: "00:31", singer: "小秋",   role: "solo", text: "白云因为我变得柔软" },
-        { no: 7,  sec: 35.26, ts: "00:35", singer: "大哥",   role: "solo", text: "别看我只是一只羊" },
-        { no: 8,  sec: 39.31, ts: "00:39", singer: "刘苏",   role: "solo", text: "羊儿的聪明难以想象" },
-        { no: 9,  sec: 43.22, ts: "00:43", singer: "草莓",   role: "solo", text: "天再高心情一样奔放" },
-        { no: 10, sec: 47.12, ts: "00:47", singer: "周世娇", role: "solo", text: "每天都追赶太阳" }
+        { no: 3,  sec: 19.56, ts: "00:19", singer: "老周 & 周世娇", role: "solo", text: "别看我只是一只羊" },
+        { no: 4,  sec: 23.56, ts: "00:23", singer: "畅 & 大洋",     role: "solo", text: "绿草因为我变得更香" },
+        { no: 5,  sec: 27.41, ts: "00:27", singer: "刘苏 & 小秋",   role: "solo", text: "天空因为我变得更蓝" },
+        { no: 6,  sec: 31.41, ts: "00:31", singer: "畅 & 大洋",     role: "solo", text: "白云因为我变得柔软" },
+        { no: 7,  sec: 35.26, ts: "00:35", singer: "大哥",          role: "solo", text: "别看我只是一只羊" },
+        { no: 8,  sec: 39.31, ts: "00:39", singer: "刘苏 & 小秋",   role: "solo", text: "羊儿的聪明难以想象" },
+        { no: 9,  sec: 43.22, ts: "00:43", singer: "老王 & 草莓",   role: "solo", text: "天再高心情一样奔放" },
+        { no: 10, sec: 47.12, ts: "00:47", singer: "老周 & 周世娇", role: "solo", text: "每天都追赶太阳" }
       ]
     },
     {
@@ -1587,7 +1583,7 @@
         { no: 17, sec: 70.33, ts: "01:10", singer: "全员合唱", role: "chorus", text: "就算会摔倒站得起来" },
         { no: 18, sec: 72.45, ts: "01:12", singer: "全员合唱", role: "chorus", text: "永远不会沮丧" },
         { no: 19, sec: 74.18, ts: "01:14", singer: "全员合唱", role: "chorus", text: "在所有天气拥有叫人大笑的力量" },
-        { no: 20, sec: 80.82, ts: "01:20", singer: "老王",     role: "solo",   text: "虽然我只是羊" }
+        { no: 20, sec: 80.82, ts: "01:20", singer: "老王 & 草莓", role: "solo", text: "虽然我只是羊" }
       ]
     },
     {
@@ -1602,14 +1598,14 @@
     },
     {
       id: "verse2",
-      title: "主歌 A2 · 接力独唱",
+      title: "主歌 A2 · 接力分组唱",
       isChorusGroup: false,
       rangeLabel: "01:34 – 01:49",
       lines: [
-        { no: 23, sec: 94.34,  ts: "01:34", singer: "大洋", role: "solo", text: "别看我只是一只羊" },
-        { no: 24, sec: 98.34,  ts: "01:38", singer: "小秋", role: "solo", text: "绿草因为我变得更香" },
-        { no: 25, sec: 102.25, ts: "01:42", singer: "草莓", role: "solo", text: "天空因为我变得更蓝" },
-        { no: 26, sec: 106.12, ts: "01:46", singer: "刘苏", role: "solo", text: "白云变得更柔软" }
+        { no: 23, sec: 94.34,  ts: "01:34", singer: "畅 & 大洋",   role: "solo", text: "别看我只是一只羊" },
+        { no: 24, sec: 98.34,  ts: "01:38", singer: "刘苏 & 小秋", role: "solo", text: "绿草因为我变得更香" },
+        { no: 25, sec: 102.25, ts: "01:42", singer: "老王 & 草莓", role: "solo", text: "天空因为我变得更蓝" },
+        { no: 26, sec: 106.12, ts: "01:46", singer: "大哥",        role: "solo", text: "白云变得更柔软" }
       ]
     },
     {
@@ -1627,8 +1623,8 @@
         { no: 33, sec: 129.29, ts: "02:09", singer: "全员合唱", role: "chorus", text: "就算会摔倒站得起来" },
         { no: 34, sec: 131.42, ts: "02:11", singer: "全员合唱", role: "chorus", text: "永远不会沮丧" },
         { no: 35, sec: 133.24, ts: "02:13", singer: "全员合唱", role: "chorus", text: "在所有天气拥有叫人大笑的力量" },
-        { no: 36, sec: 139.88, ts: "02:19", singer: "大哥",     role: "solo",   text: "虽然我只是羊" },
-        { no: 37, sec: 143.83, ts: "02:23", singer: "周世娇",   role: "solo",   text: "虽然我只是羊" }
+        { no: 36, sec: 139.88, ts: "02:19", singer: "大哥",          role: "solo", text: "虽然我只是羊" },
+        { no: 37, sec: 143.83, ts: "02:23", singer: "老周 & 周世娇", role: "solo", text: "虽然我只是羊" }
       ]
     },
     {
@@ -1862,7 +1858,7 @@
       hintText.innerHTML = `已高亮 <strong>${selectedMember}</strong> 的 ${cnt} 句（再次点击可取消）`;
       btnClear.classList.add("show");
     } else {
-      hintText.textContent = "点击下方成员卡片，一键高亮 TA 的独唱句";
+      hintText.textContent = "点击下方组合卡片，一键高亮该组的 3 句";
       btnClear.classList.remove("show");
     }
   }
@@ -1886,7 +1882,7 @@
       scrollRowSafely(firstRow);
     }
     const cnt = ALL_LINES.filter(l => l.role === "solo" && l.singer === name).length;
-    showToast(`已高亮「${name}」的 ${cnt} 句独唱`);
+    showToast(`已高亮「${name}」的 ${cnt} 句`);
   }
 
   function findActiveLineNo(t) {
