@@ -1245,8 +1245,8 @@
       <div class="hero-stats">
         <span class="stat-pill">时长 <strong>2:44</strong></span>
         <span class="stat-pill">总歌词 <strong>39 行</strong></span>
-        <span class="stat-pill">全员合唱 <strong>21 句</strong></span>
-        <span class="stat-pill">独唱 / 领唱 <strong>18 句（9人各2句）</strong></span>
+        <span class="stat-pill">全员合唱 <strong>24 句</strong></span>
+        <span class="stat-pill">个人独唱 <strong>15 句</strong></span>
       </div>
     </div>
 
@@ -1474,11 +1474,11 @@
       <div class="control-row-bottom">
         <div class="filter-group" role="tablist" aria-label="视图筛选">
           <button class="chip-filter active" data-filter="all" type="button">全部歌词 (39)</button>
-          <button class="chip-filter" data-filter="solo" type="button">独唱 / 领唱 (18)</button>
-          <button class="chip-filter" data-filter="chorus" type="button">全员合唱 (21)</button>
+          <button class="chip-filter" data-filter="solo" type="button">个人独唱 (15)</button>
+          <button class="chip-filter" data-filter="chorus" type="button">全员合唱 (24)</button>
         </div>
         <div class="active-hint">
-          <span id="hintText">点击下方成员卡片，一键高亮 TA 的 2 句</span>
+          <span id="hintText">点击下方成员卡片，一键高亮 TA 的独唱句</span>
           <button id="btnClear" class="btn-clear" type="button">✕ 清除高亮</button>
         </div>
       </div>
@@ -1497,7 +1497,7 @@
     <!-- ================= 9 人分工速查卡片 ================= -->
     <section aria-labelledby="membersHeading">
       <div class="section-head">
-        <h2 class="section-title" id="membersHeading">🎵 9 人分工速查（每人恰好 2 句）</h2>
+        <h2 class="section-title" id="membersHeading">🎵 9 人分工速查（独唱共 15 句）</h2>
         <span class="section-tip">点选任意成员，自动定位并高亮</span>
       </div>
       <div class="member-grid" id="memberGrid"></div>
@@ -1516,7 +1516,7 @@
     <section class="tips-card" aria-label="排练贴士">
       <div class="tip-item"><span>🎯</span><span><strong>一招对齐原曲：</strong>先播原曲，等听见第一声「喜羊羊」瞬间点顶部 <strong>🎯 对准第1句</strong>（比从 00:00 抢点准得多！）；之后差半拍就点 <strong>⏪ -0.5s / +0.5s ⏩</strong>（或按键盘 <strong>← / →</strong>，加 Shift 可微调 0.2s）。</span></div>
       <div class="tip-item"><span>⏱️</span><span><strong>慢练 & 节拍灯：</strong>乐感不稳的同事可切到 <strong>0.8× 慢练</strong>，并打开 <strong>节拍音</strong> 或盯住 KTV 大字台右上角 4 颗节拍灯。</span></div>
-      <div class="tip-item"><span>🎉</span><span><strong>合唱与领唱：</strong>KTV 大字台会提前预告下一句是谁唱；排练中直接点击任意一句歌词，也能瞬间重对齐到那一句。</span></div>
+      <div class="tip-item"><span>🎉</span><span><strong>合唱与接力：</strong>三段点名句与两段副歌均为全员合唱；KTV 大字台会提前预告下一句是谁唱，排练中直接点击任意一句歌词也能瞬间重对齐到那一句。</span></div>
     </section>
 
     <footer class="footer">
@@ -1563,7 +1563,7 @@
       rangeLabel: "00:19 – 00:50",
       lines: [
         { no: 3,  sec: 19.56, ts: "00:19", singer: "老周",   role: "solo", text: "别看我只是一只羊" },
-        { no: 4,  sec: 23.56, ts: "00:23", singer: "老王",   role: "solo", text: "绿草因为我变得更香" },
+        { no: 4,  sec: 23.56, ts: "00:23", singer: "畅",     role: "solo", text: "绿草因为我变得更香" },
         { no: 5,  sec: 27.41, ts: "00:27", singer: "大洋",   role: "solo", text: "天空因为我变得更蓝" },
         { no: 6,  sec: 31.41, ts: "00:31", singer: "小秋",   role: "solo", text: "白云因为我变得柔软" },
         { no: 7,  sec: 35.26, ts: "00:35", singer: "大哥",   role: "solo", text: "别看我只是一只羊" },
@@ -1587,17 +1587,17 @@
         { no: 17, sec: 70.33, ts: "01:10", singer: "全员合唱", role: "chorus", text: "就算会摔倒站得起来" },
         { no: 18, sec: 72.45, ts: "01:12", singer: "全员合唱", role: "chorus", text: "永远不会沮丧" },
         { no: 19, sec: 74.18, ts: "01:14", singer: "全员合唱", role: "chorus", text: "在所有天气拥有叫人大笑的力量" },
-        { no: 20, sec: 80.82, ts: "01:20", singer: "畅",       role: "solo",   text: "虽然我只是羊" }
+        { no: 20, sec: 80.82, ts: "01:20", singer: "老王",     role: "solo",   text: "虽然我只是羊" }
       ]
     },
     {
       id: "bridge",
-      title: "中段点名 · 双人领唱",
-      isChorusGroup: false,
+      title: "中段点名 · 全员合唱",
+      isChorusGroup: true,
       rangeLabel: "01:24 – 01:34",
       lines: [
-        { no: 21, sec: 84.41, ts: "01:24", singer: "老周", role: "solo", lead: true, text: "喜羊羊 美羊羊 懒羊羊 沸羊羊" },
-        { no: 22, sec: 88.46, ts: "01:28", singer: "老王", role: "solo", lead: true, text: "慢羊羊 软绵绵 红太狼 灰太狼" }
+        { no: 21, sec: 84.41, ts: "01:24", singer: "全员合唱", role: "chorus", text: "喜羊羊 美羊羊 懒羊羊 沸羊羊" },
+        { no: 22, sec: 88.46, ts: "01:28", singer: "全员合唱", role: "chorus", text: "慢羊羊 软绵绵 红太狼 灰太狼" }
       ]
     },
     {
@@ -1633,11 +1633,11 @@
     },
     {
       id: "outro",
-      title: "结尾点名 · 领唱收尾",
+      title: "结尾点名 · 全员合唱",
       isChorusGroup: true,
       rangeLabel: "02:27 – 02:44",
       lines: [
-        { no: 38, sec: 147.58, ts: "02:27", singer: "畅",       role: "solo",   lead: true, text: "喜羊羊 美羊羊 懒羊羊 沸羊羊" },
+        { no: 38, sec: 147.58, ts: "02:27", singer: "全员合唱", role: "chorus", text: "喜羊羊 美羊羊 懒羊羊 沸羊羊" },
         { no: 39, sec: 151.42, ts: "02:31", singer: "全员合唱", role: "chorus", text: "慢羊羊 软绵绵 红太狼 灰太狼" }
       ]
     }
@@ -1858,10 +1858,11 @@
     });
 
     if (selectedMember) {
-      hintText.innerHTML = `已高亮 <strong>${selectedMember}</strong> 的 2 句（再次点击可取消）`;
+      const cnt = ALL_LINES.filter(l => l.role === "solo" && l.singer === selectedMember).length;
+      hintText.innerHTML = `已高亮 <strong>${selectedMember}</strong> 的 ${cnt} 句（再次点击可取消）`;
       btnClear.classList.add("show");
     } else {
-      hintText.textContent = "点击下方成员卡片，一键高亮 TA 的 2 句";
+      hintText.textContent = "点击下方成员卡片，一键高亮 TA 的独唱句";
       btnClear.classList.remove("show");
     }
   }
@@ -1884,7 +1885,8 @@
     if (firstRow) {
       scrollRowSafely(firstRow);
     }
-    showToast(`已高亮「${name}」的 2 句独唱/领唱`);
+    const cnt = ALL_LINES.filter(l => l.role === "solo" && l.singer === name).length;
+    showToast(`已高亮「${name}」的 ${cnt} 句独唱`);
   }
 
   function findActiveLineNo(t) {
@@ -1911,7 +1913,7 @@
   function scrollRowSafely(el) {
     if (!el) return;
     const barRect = controlBar ? controlBar.getBoundingClientRect() : { bottom: 0 };
-    const safeTop = Math.max(12, barRect.bottom + 98); // 给上一句（如老周/老王）留出约2行可见空间
+    const safeTop = Math.max(12, barRect.bottom + 98); // 给上一句（如老周/畅）留出约2行可见空间
     const elTop = el.getBoundingClientRect().top + window.scrollY;
     const targetY = Math.max(0, elTop - safeTop);
     window.scrollTo({ top: targetY, behavior: "smooth" });
